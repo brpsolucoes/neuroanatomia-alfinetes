@@ -804,3 +804,15 @@ C("ling", S, "Adjetivos e advérbios (8 ou 9 anos)",
   "Em torno dos 8 ou 9 anos, a criança muda para um novo nível de entendimento da estrutura da língua: compreende as relações entre adjetivos e advérbios (feliz e felizmente, triste e tristemente).",
   ["Ciente dessas relações, a criança pode entender e criar conjuntos inteiros de palavras novas, e seu vocabulário daí em diante aumenta com grande rapidez."],
   quando="8 a 9 anos.", faixa="a6_9", slides=["ling_11"], curto="Adjetivos e advérbios · 8–9 a")
+
+
+# ---------------------------------------------------------------------
+# O QUE ENTRA NO APP (conteúdo cobrado). Pedido de 27/11/2026: nascimento e primeira
+# infância, físico, perceptual, linguagem e, do cognitivo, só a parte de Piaget.
+# Os demais tópicos do cognitivo continuam escritos acima e voltam ao app se forem
+# incluídos aqui.
+INCLUIR = {"cogn": {"Cognição piagetiana"}}
+
+
+def incluidos():
+    return [c for c in CONC if c["tema"] not in INCLUIR or c["sub"] in INCLUIR[c["tema"]]]

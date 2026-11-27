@@ -155,8 +155,15 @@ const tcolor=c=>TEMAS[c.tema].cor;
 /* ---------- estado e persistência ---------- */
 const KEY='desenvolvimentoHumano.v1';
 const st={tab:'linha',tema:'todos',sel:null,recall:false,status:{},srs:{},theme:'auto'};
-function load(){ try{ const d=JSON.parse(localStorage.getItem(KEY)||'{}'); if(d.tema&&(d.tema==='todos'||TEMAS[d.tema])) st.tema=d.tema; if(d.status) st.status=d.status; if(d.srs) st.srs=d.srs; if(d.theme) st.theme=d.theme; if(typeof d.recall==='boolean') st.recall=d.recall; }catch(e){} }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify({tema:st.tema,status:st.status,srs:st.srs,theme:st.theme,recall:st.recall})); }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(KEY)||'{}'); const convertido=converterIds(d); if(d.tema&&(d.tema==='todos'||TEMAS[d.tema])) st.tema=d.tema; if(d.status) st.status=d.status; if(d.srs) st.srs=d.srs; if(d.theme) st.theme=d.theme; if(typeof d.recall==='boolean') st.recall=d.recall; if(convertido) save(); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify({v:DATA.versao||1,tema:st.tema,status:st.status,srs:st.srs,theme:st.theme,recall:st.recall})); }catch(e){} }
+/* progresso salvo numa versão anterior (com outra numeração de conceitos) é convertido pelo nome */
+function converterIds(d){
+  if(!d||!(d.status||d.srs)||(d.v||1)>=(DATA.versao||1)||!DATA.idMap) return;
+  const conv=o=>{ const n={}; for(const [k,v] of Object.entries(o||{})){ const novo=DATA.idMap[k]; if(novo) n[novo]=v; } return n; };
+  d.status=conv(d.status); d.srs=conv(d.srs);
+  return true;
+}
 const isVis=c=>st.tema==='todos'||c.tema===st.tema;
 const visible=()=>ALL.filter(isVis);
 function setStatus(id,v){ if(v) st.status[id]=v; else delete st.status[id]; if(v==='dom') srsAcerto(id); else if(v==='rev') srsErro(id); else delete st.srs[id]; save(); renderHeader(); }
@@ -267,7 +274,7 @@ function openDetailModal(id,o={}){
 }
 function aboutModal(){
   modal(h('div',{class:'about'},h('h2',{},'Sobre este material'),
-    h('p',{},'Este app foi montado a partir de cinco arquivos de slides da pasta: Nascimento e Primeira Infância, Desenvolvimento físico, perceptual, cognitivo e da linguagem (Prof. Me. Carlos Eduardo Simonelli).'),
+    h('p',{},'Este app foi montado a partir de cinco arquivos de slides da pasta: Nascimento e Primeira Infância, Desenvolvimento físico, perceptual, cognitivo (só a parte de Piaget, que é o conteúdo cobrado) e da linguagem (Prof. Me. Carlos Eduardo Simonelli).'),
     h('ul',{},
       h('li',{},'Os PDFs eram imagens sem texto: o texto foi lido por OCR e conferido com os slides. Se achar algum erro de leitura, confira com o slide original (cada conceito mostra o slide de origem).'),
       h('li',{},'Os conceitos seguem o que está nos slides. Onde acrescentei um complemento (por exemplo, o nome “reflexo de Moro” ou as definições de reforço/punição positivos e negativos), isso está sinalizado no cartão.'),

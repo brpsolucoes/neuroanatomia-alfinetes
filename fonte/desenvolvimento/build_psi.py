@@ -10,6 +10,7 @@ APP1 = HERE + '/../neuroanatomia/app.html'   # o CSS é compartilhado com o app 
 TEMPLATE = HERE + '/psi_app.html'
 
 # ---- valida e numera ----
+LISTA = D.incluidos()
 names = [c['nome'] for c in D.CONC]
 dup = [n for n, k in Counter(names).items() if k > 1]
 assert not dup, f'nomes repetidos: {dup}'
@@ -39,9 +40,13 @@ def fonte(c):
     return ' | '.join(parts) if parts else '—'
 
 
+# ids da versão 1 (todos os conceitos) -> ids atuais, para converter o progresso salvo
+id_antigo = {c['nome']: i for i, c in enumerate(D.CONC, 1)}
+id_map = {}
 conc = []
 used = []
-for i, c in enumerate(D.CONC, 1):
+for i, c in enumerate(LISTA, 1):
+    id_map[id_antigo[c['nome']]] = i
     sl = []
     for s in c['slides']:
         sl.append([s, f"Slide {slide_no(s)} · {D.TEMAS[s.split('_')[0]]['doc']}"])
@@ -67,7 +72,7 @@ def jdump(o):
 
 
 def build(target, home):
-    data = {'temas': D.TEMAS, 'bands': D.BANDS, 'conc': conc, 'home': home}
+    data = {'temas': D.TEMAS, 'bands': D.BANDS, 'conc': conc, 'home': home, 'versao': 2, 'idMap': id_map}
     html = open(TEMPLATE, encoding='utf-8').read()
     html = html.replace('/*__CSS__*/', css).replace('__DATA__', jdump(data)).replace('__IMAGES__', jdump(imgs))
     os.makedirs(os.path.dirname(target), exist_ok=True)

@@ -20,9 +20,9 @@ python fonte/construir.py --local "C:/caminho/da/pasta"
 
 | Quero mudar… | Arquivo |
 |---|---|
-| Textos dos 43 alfinetes (função, onde fica, extras), respostas aceitas no simulado, posição dos alfinetes nos mapas | `neuroanatomia/data.py` |
+| Textos dos 49 alfinetes (função, onde fica, extras), respostas aceitas no simulado, posição dos alfinetes nos mapas | `neuroanatomia/data.py` |
 | Interface do app de Neuroanatomia (e o CSS compartilhado pelos três) | `neuroanatomia/app.html` |
-| Conceitos de Desenvolvimento Humano (definição, detalhes, idade, slides) | `desenvolvimento/psi_data.py` |
+| Conceitos de Desenvolvimento Humano (definição, detalhes, idade, slides); quais temas entram no app (`INCLUIR`, no fim do arquivo) | `desenvolvimento/psi_data.py` |
 | Interface do app de Desenvolvimento Humano | `desenvolvimento/psi_app.html` |
 | Página inicial (menu) | `menu/hub.html` |
 

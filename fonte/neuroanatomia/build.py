@@ -9,14 +9,14 @@ manifest = json.load(open(OUT + '/manifest.json', encoding='utf-8'))
 TARGET = sys.argv[1] if len(sys.argv) > 1 else r'C:/Users/User/Downloads/Material Duda/Neuroanatomia - Alfinetes.html'
 HOME = sys.argv[2] if len(sys.argv) > 2 else 'Menu de Estudos.html'
 
-AREA_MAP = {'a_sag': 'sagital', 'a_cor': 'coronal', 'a_lob': 'lobos'}
-TOL = {'sagital': 0.05, 'coronal': 0.06, 'lobos': 0.07, 'ventral': 0.06, 'medula': 0.07, 'meninges': 0.04,
+AREA_MAP = {'a_sag': 'sagital', 'a_cor': 'coronal', 'a_lob': 'lobos', 'a_lim': 'limbico', 'a_ven': 'ventral'}
+TOL = {'sagital': 0.05, 'coronal': 0.06, 'lobos': 0.07, 'limbico': 0.05, 'ventral': 0.06, 'medula': 0.07, 'meninges': 0.04,
        'torax': 0.07, 'braco': 0.07, 'coxa': 0.08, 'obturatorio': 0.08, 'perna_post': 0.07, 'perna_ant': 0.07}
 
 used = set()
 structs = []
 ids = [s['id'] for s in D.S]
-assert ids == list(range(1, 44)), ids
+assert ids == list(range(1, max(D.ROTEIROS.values()) + 1)), ids
 for s in D.S:
     areas = {}
     for k in s.get('area', []):
@@ -39,7 +39,8 @@ for m in D.MAPS.values():
     used.add(m['img'])
     sizes[m['img']] = manifest[m['img']][:2]
 
-data = {'groups': D.GROUPS, 'maps': D.MAPS, 'mapOrder': D.MAP_ORDER, 'structs': structs, 'sizes': sizes, 'tol': TOL, 'home': HOME}
+data = {'groups': D.GROUPS, 'maps': D.MAPS, 'mapOrder': D.MAP_ORDER, 'structs': structs, 'sizes': sizes, 'tol': TOL, 'home': HOME,
+        'roteiros': D.ROTEIROS}
 
 
 def uri(key):

@@ -1,17 +1,21 @@
 # -*- coding: utf-8 -*-
-"""Conteúdo do app: mapas, grupos e as 43 estruturas (alfinetes) do roteiro."""
+"""Conteúdo do app: mapas, grupos e as 49 estruturas (alfinetes) dos roteiros."""
 
 GROUPS = {
     "encefalo":   {"nome": "Divisões do encéfalo",   "cor": "#6d4aff"},
     "diencefalo": {"nome": "Partes do diencéfalo",   "cor": "#2b7de9"},
-    "tecido":     {"nome": "Substâncias",            "cor": "#5b6676"},
+    "tecido":     {"nome": "Substância branca e cinzenta", "cor": "#5b6676"},
     "medula":     {"nome": "Medula espinal",         "cor": "#b86e00"},
     "ventriculo": {"nome": "Ventrículos",            "cor": "#0a8aa8"},
     "periferico": {"nome": "Nervos periféricos",     "cor": "#2f9e44"},
     "meninge":    {"nome": "Meninges",               "cor": "#d6336c"},
     "craniano":   {"nome": "Nervos cranianos",       "cor": "#e8590c"},
     "cortex":     {"nome": "Lobos e áreas corticais", "cor": "#0e9f8e"},
+    "limbico":    {"nome": "Sistema límbico",        "cor": "#ae3ec9"},
 }
+
+# roteiro -> último alfinete (cada roteiro inclui os anteriores)
+ROTEIROS = {1: 28, 2: 43, 3: 49}
 
 # id do mapa -> título, chave da imagem-base, nota exibida sob o mapa
 MAPS = {
@@ -21,6 +25,8 @@ MAPS = {
                   "z": 1.6, "nota": "Corte coronal do cérebro: o ventrículo lateral direito aparece à esquerda de quem olha."},
     "lobos":     {"nome": "Lobos · vista lateral",          "img": "map_lobos",
                   "z": 1.4, "nota": "Hemisfério esquerdo visto de lado (frente do cérebro à esquerda)."},
+    "limbico":   {"nome": "Sistema límbico · face medial",   "img": "map_limbico",
+                  "z": 2.0, "nota": "Desenho do sistema límbico (slide 132), hemisfério visto pela face medial (frente do cérebro à esquerda). Amplie a região central para separar os alfinetes."},
     "ventral":   {"nome": "Base do encéfalo · n. cranianos", "img": "map_ventral",
                   "z": 1.8, "nota": "Face inferior (ventral) do encéfalo, com os nervos cranianos."},
     "medula":    {"nome": "Medula espinal",                 "img": "map_medula",
@@ -42,7 +48,7 @@ MAPS = {
 }
 
 # ordem dos mapas nos botões
-MAP_ORDER = ["sagital", "coronal", "lobos", "ventral", "medula", "meninges",
+MAP_ORDER = ["sagital", "coronal", "lobos", "limbico", "ventral", "medula", "meninges",
              "torax", "braco", "coxa", "obturatorio", "perna_post", "perna_ant"]
 
 
@@ -412,7 +418,7 @@ add(id=35, nome="Epitálamo", grupo="diencefalo",
     onde=["Parte póstero-superior do diencéfalo, no teto do III ventrículo, acima do mesencéfalo.",
           "A glândula pineal projeta-se para trás a partir dele."],
     imgs=[("epitalamo_pineal", "Slide 113 · Glândula pineal e melatonina"), ("epitalamo_sagital", "Slide 113 · Localização da pineal"), ("hipofise_pineal", "Slide 106 · Hipófise e pineal")],
-    pin=P("sagital", 0.60, 0.485, 75), area=["a_sag_epitalamo"], fonte="Slides 104–106, 113")
+    pin=P("sagital", 0.60, 0.485, 75), alt=[P("limbico", 0.564, 0.59, 60)], area=["a_sag_epitalamo"], fonte="Slides 104–106, 113")
 
 add(id=36, nome="Tálamo", grupo="diencefalo",
     funcao=["Controle sensorial: retransmite as informações sensoriais (exceto o olfato) ao córtex cerebral.",
@@ -421,7 +427,7 @@ add(id=36, nome="Tálamo", grupo="diencefalo",
     onde=["Duas massas ovais de substância cinzenta, uma de cada lado do III ventrículo, na parte dorsal do diencéfalo: acima do hipotálamo e medial à cápsula interna.",
           "As duas metades se tocam na linha média pela aderência intertalâmica."],
     imgs=[("talamo_vias", "Slide 109 · Tálamo e vias sensoriais"), ("talamo_esquema", "Slide 109 · Tálamo"), ("diencefalo_cores", "Slide 105 · Partes do diencéfalo")],
-    pin=P("sagital", 0.575, 0.425, 30), area=["a_sag_talamo"], fonte="Slides 104–105, 109–110")
+    pin=P("sagital", 0.575, 0.425, 30), alt=[P("limbico", 0.462, 0.575, -60)], area=["a_sag_talamo"], fonte="Slides 104–105, 109–110")
 
 add(id=37, nome="Hipotálamo", grupo="diencefalo",
     funcao=["Controle do sistema nervoso autônomo e regulação da temperatura corporal.",
@@ -431,7 +437,7 @@ add(id=37, nome="Hipotálamo", grupo="diencefalo",
     onde=["Abaixo do tálamo, forma o assoalho e parte das paredes do III ventrículo, acima da hipófise, à qual se liga pelo infundíbulo.",
           "Inclui o quiasma óptico, o túber cinéreo e os corpos mamilares."],
     imgs=[("hipotalamo_azul", "Slide 112 · Hipotálamo"), ("hipotalamo_hipofise", "Slide 107 · Hipotálamo e hormônios da hipófise"), ("diencefalo_cores", "Slide 105 · Partes do diencéfalo")],
-    pin=P("sagital", 0.497, 0.515, -88), area=["a_sag_hipotalamo"], fonte="Slides 104–107, 111–112")
+    pin=P("sagital", 0.497, 0.515, -88), alt=[P("limbico", 0.452, 0.628, -120)], area=["a_sag_hipotalamo"], fonte="Slides 104–107, 111–112")
 
 add(id=38, nome="Lobo Frontal", grupo="cortex",
     funcao=["Processamentos complexos: cognição, planejamento e iniciação dos movimentos voluntários.",
@@ -479,6 +485,69 @@ add(id=43, nome="Área de Wernicke", grupo="cortex",
     imgs=[("broca_wernicke", "Slide 123 · Áreas de Broca e Wernicke"), ("linguagem_areas", "Slide 123 · Áreas da linguagem"), ("linguagem_cores", "Slide 123 · Mapa funcional do córtex")],
     pin=P("lobos", 0.625, 0.535, 35), area=["a_lob_wernicke"], fonte="Slides 122–123")
 
+# ---------- Roteiro 3 (alfinetes 44–49) ----------
+add(id=44, nome="Amígdala", grupo="limbico",
+    funcao=["Faz parte do sistema límbico: participa da regulação do comportamento emocional.",
+            "Reconhece situações de ameaça e dispara as reações de medo e alerta (por meio do hipotálamo e do sistema nervoso autônomo).",
+            "Dá carga emocional às lembranças (memória emocional), junto com o hipocampo."],
+    onde=["Massa de substância cinzenta no interior da parte anterior e medial do lobo temporal, na profundidade do úncus.",
+          "Fica logo à frente do hipocampo e da ponta do corno inferior (temporal) do ventrículo lateral."],
+    extra=[("Também chamada", "Corpo amigdaloide ou complexo amigdaloide (tem forma de amêndoa). No slide 129 aparece entre os núcleos da base."),
+           ("Observação", "Os slides 112 e 132 mostram a amígdala nos esquemas do sistema límbico. Medo, alerta e memória emocional são complemento de conteúdo padrão de neuroanatomia; confira com o seu professor.")],
+    imgs=[("limbico", "Slide 132 · Sistema límbico"), ("hipotalamo_azul", "Slide 112 · Amígdala e hipocampo no lobo temporal")],
+    pin=P("limbico", 0.455, 0.703, -150), area=["a_lim_amigdala"], fonte="Slides 112, 129, 132")
+
+add(id=45, nome="Hipocampo", grupo="limbico",
+    funcao=["Memória: forma as memórias novas e as consolida (passa da memória de curto prazo para a de longo prazo).",
+            "Faz parte do sistema límbico, ligando memória, aprendizado e emoção.",
+            "Memória espacial: ajuda a se orientar no ambiente."],
+    onde=["Face medial do lobo temporal, formando o assoalho do corno inferior (temporal) do ventrículo lateral.",
+          "Fica logo atrás da amígdala e ao lado do giro para-hipocampal; suas fibras saem pelo fórnix em direção aos corpos mamilares."],
+    extra=[("Clínica", "É uma das primeiras regiões atingidas na doença de Alzheimer: a pessoa passa a ter dificuldade para guardar fatos novos."),
+           ("Observação", "Os slides trazem “Hipocampo: memória” (slide 132). Memória espacial e a relação com o Alzheimer são complemento de conteúdo padrão; confira com o seu professor.")],
+    imgs=[("limbico", "Slide 132 · Sistema límbico"), ("hipotalamo_azul", "Slide 112 · Amígdala e hipocampo no lobo temporal")],
+    pin=P("limbico", 0.535, 0.70, 30), area=["a_lim_hipocampo"], fonte="Slides 112, 132")
+
+add(id=46, nome="Corpo caloso", grupo="tecido",
+    funcao=["Une os dois hemisférios cerebrais e permite que eles troquem informações: é o “grande mediador” do slide 115.",
+            "Integra o trabalho dos dois lados do cérebro, por exemplo para juntar o que cada hemisfério percebe e coordenar as duas mãos."],
+    onde=["No fundo da fissura longitudinal do cérebro, ligando o hemisfério direito ao esquerdo.",
+          "No corte sagital mediano é a faixa clara em forma de arco (C) acima do tálamo e do fórnix; forma o teto dos ventrículos laterais."],
+    extra=[("O que é", "A maior comissura do encéfalo: um grande feixe de substância branca (fibras mielinizadas que cruzam a linha média)."),
+           ("Partes", "De frente para trás: rostro, joelho, tronco e esplênio.")],
+    imgs=[("corpo_caloso_cartum", "Slide 115 · Corpo caloso, o grande mediador"), ("telencefalo_cima", "Slide 115 · Hemisférios afastados: o corpo caloso no fundo da fissura"),
+          ("hipotalamo_azul", "Slide 112 · Corpo caloso no corte sagital"), ("limbico", "Slide 132 · Corpo caloso no esquema do sistema límbico")],
+    pin=P("sagital", 0.50, 0.325, -10), alt=[P("limbico", 0.392, 0.45, -135)], area=["a_sag_corpo_caloso"], fonte="Slides 103, 112, 115, 132")
+
+add(id=47, nome="Córtex Orbitofrontal", grupo="cortex",
+    funcao=["Avalia recompensa e punição para orientar as decisões (pesa as consequências de uma escolha).",
+            "Controle de impulsos e adequação do comportamento social; ajuda a regular as emoções, em ligação com a amígdala e o hipotálamo.",
+            "Integra olfato e paladar na percepção do sabor."],
+    onde=["Face inferior (orbital) do lobo frontal, apoiada sobre o teto das órbitas, daí o nome “orbito-frontal”.",
+          "É a parte de baixo (ventral) do córtex pré-frontal; o bulbo e o trato olfatório passam logo abaixo dela."],
+    extra=[("Clínica", "Lesão → desinibição, impulsividade e comportamento social inadequado, mesmo com a inteligência preservada (caso clássico de Phineas Gage)."),
+           ("Observação", "Os slides não trazem o córtex orbitofrontal. A descrição é conteúdo padrão de neuroanatomia; confira com o seu professor.")],
+    imgs=[("telencefalo_base", "Slide 115 · Base do cérebro: face orbital dos lobos frontais (no alto)"), ("cranianos_base", "Slide 83 · Base do encéfalo"),
+          ("lobos_cores", "Slide 121 · Lobo frontal")],
+    pin=P("ventral", 0.30, 0.20, -40), area=["a_ven_orbitofrontal"], fonte="Complemento (imagens dos slides 83, 115 e 121)")
+
+add(id=48, nome="Sulco Lateral", grupo="cortex",
+    funcao=["Marco anatômico: separa o lobo temporal (abaixo) dos lobos frontal e parietal (acima).",
+            "No seu fundo fica escondido o lobo da ínsula, que só aparece quando se afastam as margens do sulco.",
+            "Referência para as áreas da linguagem: a área de Broca fica logo acima da sua parte anterior e a de Wernicke junto à sua parte posterior."],
+    onde=["Face lateral do hemisfério: começa na base do cérebro, entre o lobo frontal e o polo temporal, e corre para trás e um pouco para cima."],
+    extra=[("Também chamado", "Fissura lateral ou fissura de Sylvius.")],
+    imgs=[("lobos_slide120", "Slide 120 · Sulcos e divisão em lobos"), ("lobos_cores", "Slide 121 · Lobos cerebrais"), ("giros_areas", "Slide 122 · Giros e áreas funcionais")],
+    pin=P("lobos", 0.50, 0.488, 150), area=["a_lob_sulco_lateral"], fonte="Slides 120–122")
+
+add(id=49, nome="Sulco Central", grupo="cortex",
+    funcao=["Marco anatômico: separa o lobo frontal (à frente) do lobo parietal (atrás).",
+            "Fica entre o giro pré-central (área motora primária, comando dos movimentos) e o giro pós-central (área somestésica primária, sensibilidade do corpo)."],
+    onde=["Face lateral do hemisfério: desce da borda superior, perto da linha média, para baixo e para a frente, quase até o sulco lateral."],
+    extra=[("Também chamado", "Sulco de Rolando.")],
+    imgs=[("lobos_slide120", "Slide 120 · Sulcos e divisão em lobos"), ("giros_areas", "Slide 122 · Giros pré e pós-central"), ("lobos_cores", "Slide 121 · Lobos cerebrais")],
+    pin=P("lobos", 0.467, 0.28, -30), area=["a_lob_sulco_central"], fonte="Slides 120–122")
+
 
 # Respostas aceitas no SIMULADO, além do nome oficial de cada alfinete.
 # A correção já ignora acentos, maiúsculas, hífens e espaços, as palavras "nervo", "lobo", "área",
@@ -503,4 +572,9 @@ RESP = {
     33: ["ii par craniano"],
     34: ["i par craniano"],
     41: ["prefrontal", "area prefrontal"],
+    44: ["corpo amigdaloide", "complexo amigdaloide"],
+    45: ["formacao hipocampal"],
+    47: ["orbitofrontal", "cortex orbital", "regiao orbitofrontal", "cortex orbito frontal"],
+    48: ["fissura lateral", "fissura de sylvius", "sulco de sylvius"],
+    49: ["sulco de rolando", "rolando", "fissura de rolando"],
 }

@@ -110,8 +110,8 @@ svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;st
       <div class="body">
         <span class="eyebrow">Neuroanatomia</span>
         <h2>Alfinetes da aula prática</h2>
-        <p>Mapas anatômicos com os 43 alfinetes dos roteiros: clique no alfinete e veja nome, função, imagem e onde fica.</p>
-        <ul class="facts"><li>43 alfinetes</li><li>12 mapas interativos</li><li>Estudar</li><li>Prova</li><li>Simulado</li></ul>
+        <p>Mapas anatômicos com os 49 alfinetes dos roteiros: clique no alfinete e veja nome, função, imagem e onde fica.</p>
+        <ul class="facts"><li>49 alfinetes</li><li>13 mapas interativos</li><li>Estudar</li><li>Prova</li><li>Simulado</li></ul>
         <span class="due" id="d-neuro"></span>
         <div class="progress" id="p-neuro"><div class="t"><span>Seu progresso</span><span id="p-neuro-t"></span></div><div class="bar2"><i id="p-neuro-b" style="width:0"></i></div></div>
         <span class="go">Abrir <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -122,8 +122,8 @@ svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;st
       <div class="body">
         <span class="eyebrow">Psicologia do desenvolvimento</span>
         <h2>Desenvolvimento Humano</h2>
-        <p>Nascimento e primeira infância: físico, perceptual, cognitivo e linguagem, com linha do tempo por idade.</p>
-        <ul class="facts"><li>185 conceitos</li><li>5 temas</li><li>Linha do tempo</li><li>Glossário</li></ul>
+        <p>Nascimento e primeira infância: físico, perceptual, cognitivo (Piaget) e linguagem, com linha do tempo por idade.</p>
+        <ul class="facts"><li>130 conceitos</li><li>5 temas</li><li>Linha do tempo</li><li>Glossário</li></ul>
         <span class="due" id="d-dev"></span>
         <div class="progress" id="p-dev"><div class="t"><span>Seu progresso</span><span id="p-dev-t"></span></div><div class="bar2"><i id="p-dev-b" style="width:0"></i></div></div>
         <span class="go">Abrir <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -159,10 +159,15 @@ svg.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;st
     const el=document.getElementById('d-'+id); el.classList.add('on');
     if(due){ el.textContent=due+(due===1?' para revisar hoje':' para revisar hoje'); } else { el.classList.add('emdia'); el.textContent='Revisões em dia ✓'; }
   };
-  const n=read('neuroAlfinetes.v1'); if(n&&n.status){ const total=n.roteiro===1?28:43; show('neuro',Object.entries(n.status).filter(([id,v])=>v==='dom'&&+id<=total).length,total); }
-  revisao('neuro',n,n&&n.roteiro===1?28:43);
-  const d=read('desenvolvimentoHumano.v1'); if(d&&d.status){ show('dev',Object.values(d.status).filter(v=>v==='dom').length,185); }
-  revisao('dev',d,9999);
+  // neuro: roteiro -> último alfinete; quem estava no roteiro 2 (versão antiga) passa para o 3, como no app
+  const ROT={1:28,2:43,3:49}, n=read('neuroAlfinetes.v1');
+  const nTotal=n?ROT[(n.roteiro===2&&!(n.v>=2))?3:(ROT[n.roteiro]?n.roteiro:3)]:49;
+  if(n&&n.status){ show('neuro',Object.entries(n.status).filter(([id,v])=>v==='dom'&&+id<=nTotal).length,nTotal); }
+  revisao('neuro',n,nTotal);
+  // desenvolvimento: só conta depois que o app converteu o progresso para a lista atual (v2)
+  const d=read('desenvolvimentoHumano.v1'), dOk=d&&(d.v||1)>=2;
+  if(dOk&&d.status){ show('dev',Object.values(d.status).filter(v=>v==='dom').length,130); }
+  if(dOk) revisao('dev',d,9999);
 })();
 </script>
 </body>
